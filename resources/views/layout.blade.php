@@ -877,7 +877,7 @@
                 <span>Repositório TCCs</span>
             </a>
 
-            <div class="ms-auto">
+            <div class="ms-auto" style="display: flex; align-items: center; gap: 2rem;">
                 <a href="{{ route('tccs.index') }}" class="nav-link">
                     <i class="fas fa-file-alt"></i>
                     <span>TCCs</span>
@@ -886,6 +886,35 @@
                     <i class="fas fa-users"></i>
                     <span>Bancas</span>
                 </a>
+
+                @auth
+                    <div class="dropdown" style="border-left: 1px solid rgba(255,255,255,0.3); padding-left: 1.5rem;">
+                        <button class="btn btn-link nav-link dropdown-toggle" type="button" id="userDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false" style="color: rgba(255,255,255,0.9) !important;">
+                            <i class="fas fa-user-circle"></i>
+                            <span>{{ Auth::user()->name }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown"
+                            style="border-radius: 8px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user"></i> Meu Perfil
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt"></i> Sair
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                @endauth
             </div>
         </div>
     </nav>
