@@ -251,17 +251,6 @@
                 </div>
             @endif
 
-            <div class="credentials-info">
-                <strong><i class="fas fa-info-circle"></i> Credenciais de Teste</strong>
-                <div class="cred-item">
-                    <span>Email:</span>
-                    <strong>admin@tcc.com</strong>
-                </div>
-                <div class="cred-item">
-                    <span>Senha:</span>
-                    <strong>password123</strong>
-                </div>
-            </div>
 
             <form method="POST" action="{{ route('login') }}">
                 @csrf
